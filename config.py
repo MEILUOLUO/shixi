@@ -8,7 +8,7 @@ UPLOAD_DIR = "data/uploaded"
 EMBEDDING_MODEL = "bge-m3:latest"
 OLLAMA_BASE_URL = "http://localhost:11434"
 LLM_MODEL = "deepseek-chat"
-LLM_API_KEY = os.environ["DEEPSEEK_API_KEY"]
+LLM_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 LLM_BASE_URL = "https://api.deepseek.com"
 
 # ─── Text Split ───
