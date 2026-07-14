@@ -11,11 +11,21 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 MAX_FILE_SIZE_MB = 50
 
 
+@st.cache_data(ttl=10)
+def _cached_store_size():
+    return get_store_size()
+
+
+@st.cache_data(ttl=10)
+def _cached_indexed_files():
+    return get_indexed_files()
+
+
 def render_upload_page():
     st.title("📁 文档管理")
 
     # Show indexed documents
-    indexed = get_indexed_files()
+    indexed = _cached_indexed_files()
     if indexed:
         st.subheader(f"已索引文档 ({len(indexed)})")
         for item in indexed:
@@ -23,7 +33,7 @@ def render_upload_page():
     else:
         st.caption("暂无已索引文档")
 
-    st.metric("总文本块", get_store_size())
+    st.metric("总文本块", _cached_store_size())
 
     st.divider()
 

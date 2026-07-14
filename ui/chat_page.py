@@ -5,10 +5,15 @@ from generation.generator import generate_answer
 from indexing.store import get_store_size
 
 
+@st.cache_data(ttl=10)
+def _cached_store_size():
+    return get_store_size()
+
+
 def render_chat_page():
     st.title("💬 智能问答")
 
-    if get_store_size() == 0:
+    if _cached_store_size() == 0:
         st.warning("⚠️ 向量库为空，请先在「文档管理」页面上传文档并构建索引")
         return
 
