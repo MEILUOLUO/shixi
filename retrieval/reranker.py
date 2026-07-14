@@ -8,6 +8,8 @@ _client = None
 def _get_client():
     global _client
     if _client is None:
+        from config import check_api_key
+        check_api_key()
         _client = OpenAI(api_key=LLM_API_KEY, base_url=LLM_BASE_URL)
     return _client
 

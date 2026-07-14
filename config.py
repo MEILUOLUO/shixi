@@ -9,6 +9,16 @@ EMBEDDING_MODEL = "bge-m3:latest"
 OLLAMA_BASE_URL = "http://localhost:11434"
 LLM_MODEL = "deepseek-chat"
 LLM_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
+
+
+def check_api_key():
+    """Raise if DEEPSEEK_API_KEY is not set."""
+    if not LLM_API_KEY:
+        raise RuntimeError(
+            "未设置 DEEPSEEK_API_KEY 环境变量。\n"
+            "请在终端执行: set DEEPSEEK_API_KEY=sk-xxx\n"
+            "然后重新运行 streamlit run app.py"
+        )
 LLM_BASE_URL = "https://api.deepseek.com"
 
 # ─── Text Split ───
