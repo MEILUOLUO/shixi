@@ -1,7 +1,7 @@
 import streamlit as st
 from retrieval.retriever import hybrid_search
 from retrieval.reranker import rerank
-from generation.generator import generate_answer
+from generation.generator import generate_answer_stream
 from indexing.store import get_store_size
 
 
@@ -50,8 +50,6 @@ def render_chat_page():
             with st.spinner("重排序中..."):
                 top_docs = rerank(prompt, candidates)
 
-            with st.spinner("生成回答中..."):
-                answer = generate_answer(prompt, top_docs, st.session_state.messages[:-1])
-
-            st.markdown(answer)
+            stream = generate_answer_stream(prompt, top_docs, st.session_state.messages[:-1])
+            answer = st.write_stream(stream)
             st.session_state.messages.append({"role": "assistant", "content": answer})
