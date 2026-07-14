@@ -1,0 +1,49 @@
+import os
+import streamlit as st
+from pathlib import Path
+from config import UPLOAD_DIR
+from indexing.loader import load_documents
+from indexing.splitter import split_documents
+from indexing.store import add_to_store, get_store_size
+
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+MAX_FILE_SIZE_MB = 50
+
+
+def render_upload_page():
+    st.title("📁 文档管理")
+
+    size = get_store_size()
+    st.metric("已索引文本块", size)
+
+    st.divider()
+
+    uploaded = st.file_uploader(
+        "上传 PDF 或 Word 文件",
+        type=["pdf", "docx", "doc"],
+        accept_multiple_files=True,
+    )
+
+    if uploaded:
+        for file in uploaded:
+            if file.size > MAX_FILE_SIZE_MB * 1024 * 1024:
+                st.error(f"❌ {file.name} 超过 {MAX_FILE_SIZE_MB}MB 限制")
+                continue
+            save_path = Path(UPLOAD_DIR) / file.name
+            with open(save_path, "wb") as f:
+                f.write(file.getbuffer())
+            st.info(f"已保存: {file.name}")
+
+        if st.button("🔨 构建索引", use_container_width=True):
+            filepaths = [str(Path(UPLOAD_DIR) / f.name) for f in uploaded]
+            with st.spinner("正在解析文档..."):
+                docs = load_documents(filepaths)
+            if not docs:
+                st.warning("没有新文档需要索引（可能已存在或格式不支持）")
+            else:
+                with st.spinner(f"正在分割文本 ({len(docs)} 页)..."):
+                    chunks = split_documents(docs)
+                with st.spinner(f"正在向量化并入库 ({len(chunks)} 块)..."):
+                    count = add_to_store(chunks)
+                st.success(f"✅ 索引完成！共 {count} 个文本块")
