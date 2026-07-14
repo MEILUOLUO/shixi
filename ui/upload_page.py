@@ -2,7 +2,7 @@ import os
 import streamlit as st
 from pathlib import Path
 from config import UPLOAD_DIR
-from indexing.loader import load_documents
+from indexing.loader import load_documents, get_indexed_files
 from indexing.splitter import split_documents
 from indexing.store import add_to_store, get_store_size
 
@@ -14,11 +14,21 @@ MAX_FILE_SIZE_MB = 50
 def render_upload_page():
     st.title("📁 文档管理")
 
-    size = get_store_size()
-    st.metric("已索引文本块", size)
+    # Show indexed documents
+    indexed = get_indexed_files()
+    if indexed:
+        st.subheader(f"已索引文档 ({len(indexed)})")
+        for item in indexed:
+            st.caption(f"📄 {item['filename']} — {item['indexed_at']}")
+    else:
+        st.caption("暂无已索引文档")
+
+    st.metric("总文本块", get_store_size())
 
     st.divider()
 
+    # Check duplicates before upload
+    existing_names = {item["filename"] for item in indexed}
     uploaded = st.file_uploader(
         "上传 PDF 或 Word 文件",
         type=["pdf", "docx", "doc"],
@@ -26,17 +36,22 @@ def render_upload_page():
     )
 
     if uploaded:
+        new_files = []
         for file in uploaded:
             if file.size > MAX_FILE_SIZE_MB * 1024 * 1024:
                 st.error(f"❌ {file.name} 超过 {MAX_FILE_SIZE_MB}MB 限制")
+                continue
+            if file.name in existing_names:
+                st.warning(f"⏭️ {file.name} 已索引，跳过")
                 continue
             save_path = Path(UPLOAD_DIR) / file.name
             with open(save_path, "wb") as f:
                 f.write(file.getbuffer())
             st.info(f"已保存: {file.name}")
+            new_files.append(file)
 
-        if st.button("🔨 构建索引", use_container_width=True):
-            filepaths = [str(Path(UPLOAD_DIR) / f.name) for f in uploaded]
+        if new_files and st.button("🔨 构建索引", use_container_width=True):
+            filepaths = [str(Path(UPLOAD_DIR) / f.name) for f in new_files]
             with st.spinner("正在解析文档..."):
                 docs = load_documents(filepaths)
             if not docs:
@@ -47,3 +62,4 @@ def render_upload_page():
                 with st.spinner(f"正在向量化并入库 ({len(chunks)} 块)..."):
                     count = add_to_store(chunks)
                 st.success(f"✅ 索引完成！共 {count} 个文本块")
+                st.rerun()
