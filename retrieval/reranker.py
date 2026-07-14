@@ -15,7 +15,7 @@ def _get_client():
 
 
 def rerank(query: str, candidates: list) -> list:
-    """Rerank candidates using DeepSeek. Returns top RERANK_TOP_K documents."""
+    """使用 DeepSeek 对候选文档重排序，返回 top RERANK_TOP_K 个文档。"""
     if len(candidates) <= RERANK_TOP_K:
         return [c[0] for c in candidates]
 

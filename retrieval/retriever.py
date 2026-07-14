@@ -10,7 +10,7 @@ def _tokenize(text: str) -> list[str]:
 
 
 def hybrid_search(query: str) -> list:
-    """Semantic + keyword hybrid search. Returns top HYBRID_TOP_K (doc, score) tuples."""
+    """语义 + 关键词混合检索，返回 top HYBRID_TOP_K 个 (文档, 分数) 元组。"""
     store = get_chroma()
 
     # Semantic search

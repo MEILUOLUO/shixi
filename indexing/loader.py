@@ -8,7 +8,7 @@ INDEXED_JSON = "data/indexed.json"
 
 
 def _load_indexed() -> dict:
-    """Load indexed records: {md5: {filename, indexed_at}}."""
+    """加载已索引记录：{md5: {filename, indexed_at}}。"""
     try:
         with open(INDEXED_JSON, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -22,7 +22,7 @@ def _save_indexed(records: dict):
 
 
 def get_indexed_files() -> list[dict]:
-    """Return list of indexed file records sorted by time (newest first)."""
+    """返回已索引文件列表，按时间倒序排列。"""
     records = _load_indexed()
     items = [
         {"md5": md5, "filename": v["filename"], "indexed_at": v["indexed_at"]}
@@ -33,7 +33,7 @@ def get_indexed_files() -> list[dict]:
 
 
 def load_documents(filepaths: list[str]) -> list:
-    """Load PDF/Word files, skip duplicates by MD5, skip corrupted files."""
+    """加载 PDF/Word 文件，按 MD5 跳过重复文件，跳过损坏文件。"""
     records = _load_indexed()
     docs = []
     for fp in filepaths:

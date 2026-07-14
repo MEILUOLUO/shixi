@@ -15,7 +15,7 @@ def _get_client():
 
 
 def _build_context(docs: list[Document]) -> str:
-    """Build context string from documents with source tags."""
+    """根据文档列表构建带来源标签的上下文字符串。"""
     parts = []
     for i, doc in enumerate(docs, 1):
         src = doc.metadata.get("source", "未知")
@@ -26,7 +26,7 @@ def _build_context(docs: list[Document]) -> str:
 
 
 def _build_messages(query: str, context_docs: list[Document], history: list[dict]) -> list[dict]:
-    """Build message list for LLM call."""
+    """构建发送给 LLM 的消息列表。"""
     context = _build_context(context_docs)
     system = SYSTEM_PROMPT.format(context=context)
     messages = [{"role": "system", "content": system}]
@@ -38,7 +38,7 @@ def _build_messages(query: str, context_docs: list[Document], history: list[dict
 
 
 def generate_answer(query: str, context_docs: list[Document], history: list[dict]) -> str:
-    """Generate answer from context docs + chat history. Returns answer string."""
+    """根据上下文文档和聊天历史生成回答，返回回答字符串。"""
     if not context_docs:
         return "当前文档中未找到相关信息。"
 
@@ -53,7 +53,7 @@ def generate_answer(query: str, context_docs: list[Document], history: list[dict
 
 
 def generate_answer_stream(query: str, context_docs: list[Document], history: list[dict]):
-    """Stream answer tokens from context docs + chat history. Yields text chunks."""
+    """流式生成回答，根据上下文文档和聊天历史逐块输出文本。"""
     if not context_docs:
         yield "当前文档中未找到相关信息。"
         return

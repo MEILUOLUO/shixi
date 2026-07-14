@@ -17,7 +17,7 @@ class OllamaEmbeddings:
 
 
 def get_chroma() -> Chroma:
-    """Return the Chroma collection. Raises ValueError if empty."""
+    """返回 Chroma 集合，为空时抛出 ValueError。"""
     store = Chroma(
         collection_name=COLLECTION_NAME,
         persist_directory=CHROMA_PERSIST_DIR,
@@ -29,7 +29,7 @@ def get_chroma() -> Chroma:
 
 
 def add_to_store(docs: list) -> int:
-    """Embed and store documents. Returns number of chunks added."""
+    """向量化并存储文档，返回已添加的文本块数量。"""
     store = Chroma(
         collection_name=COLLECTION_NAME,
         persist_directory=CHROMA_PERSIST_DIR,
@@ -40,7 +40,7 @@ def add_to_store(docs: list) -> int:
 
 
 def get_store_size() -> int:
-    """Return total number of chunks in the collection."""
+    """返回集合中的文本块总数。"""
     import chromadb
     client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)
     try:

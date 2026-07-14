@@ -1,0 +1,33 @@
+.
+├── .gitignore
+├── .vscode/
+│   └── settings.json
+├── app.py                 # 入口：Streamlit 应用
+├── config.py              # 配置：模型、路径、top_k 等
+├── data/
+│   ├── .gitkeep
+│   ├── indexed.json       # 已索引文档的持久化记录
+│   ├── chroma_db/         # 向量库（gitignore）
+│   └── uploaded/          # 上传文件（gitignore）
+├── generation/
+│   └── generator.py       # LLM 答案生成
+├── indexing/
+│   ├── embedder.py        # 向量嵌入（Ollama bge-m3）
+│   ├── loader.py          # 文档加载
+│   ├── splitter.py        # 文档分块
+│   └── store.py           # ChromaDB 读写
+├── retrieval/
+│   ├── retriever.py       # 混合检索（语义+关键词）
+│   └── reranker.py        # 结果重排序
+├── tests/
+│   ├── test_embedder.py
+│   ├── test_generator.py
+│   ├── test_loader.py
+│   ├── test_retriever.py
+│   ├── test_splitter.py
+│   └── test_store.py
+├── ui/
+│   ├── chat_page.py       # 对话界面
+│   └── upload_page.py     # 文档上传界面
+└── utils/
+    └── hash_utils.py      # MD5 哈希工具

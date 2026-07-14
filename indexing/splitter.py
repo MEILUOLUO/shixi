@@ -9,5 +9,5 @@ _splitter = RecursiveCharacterTextSplitter(
 
 
 def split_documents(docs: list) -> list:
-    """Split documents into fixed-size chunks with overlap."""
+    """将文档切分为固定大小且带重叠的文本块。"""
     return _splitter.split_documents(docs)

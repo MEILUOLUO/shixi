@@ -3,7 +3,7 @@ from config import EMBEDDING_MODEL, OLLAMA_BASE_URL
 
 
 def check_ollama() -> bool:
-    """Check if Ollama is running and has the required model."""
+    """检查 Ollama 是否运行且已拉取所需模型。"""
     try:
         resp = requests.get(f"{OLLAMA_BASE_URL}/api/tags", timeout=5)
         if resp.status_code != 200:
@@ -15,7 +15,7 @@ def check_ollama() -> bool:
 
 
 def embed_documents(texts: list[str]) -> list[list[float]]:
-    """Embed a list of texts using Ollama BGE-M3. Returns list of vectors."""
+    """使用 Ollama BGE-M3 将文本列表向量化，返回向量列表。"""
     vectors = []
     for text in texts:
         resp = requests.post(
