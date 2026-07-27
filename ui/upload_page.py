@@ -4,7 +4,7 @@ from pathlib import Path
 from config import UPLOAD_DIR
 from indexing.loader import load_documents, get_indexed_files
 from indexing.splitter import split_documents
-from indexing.store import add_to_store, get_store_size
+from indexing.store import add_to_store, get_all_chunks, get_store_size
 
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
@@ -34,6 +34,15 @@ def render_upload_page():
         st.caption("暂无已索引文档")
 
     st.metric("总文本块", _cached_store_size())
+
+    chunks = get_all_chunks()
+    if chunks and st.button("🔍 查看所有片段", use_container_width=True):
+        for i, chunk in enumerate(chunks, 1):
+            label = f"📄 {chunk['source']}"
+            if chunk["page"]:
+                label += f" 第{chunk['page']}页"
+            with st.expander(f"片段 {i} — {label}"):
+                st.text(chunk["content"])
 
     st.divider()
 

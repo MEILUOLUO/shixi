@@ -29,7 +29,7 @@ def rerank(query: str, candidates: list) -> list:
         f"问题: {query}\n\n文档片段:\n{doc_texts}"
     )
     resp = _get_client().chat.completions.create(
-        model="deepseek-chat",
+        model="deepseek-v4-pro",
         messages=[{"role": "user", "content": prompt}],
         temperature=0,
         max_tokens=50,

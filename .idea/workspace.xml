@@ -3,23 +3,11 @@
   <component name="ChangeListManager">
     <list default="true" id="54164dd4-df7c-433f-be4f-1c4ee1462c31" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/superpowers/plans/2026-07-14-rag-cs-plan.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/superpowers/specs/2026-07-14-rag-cs-design.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/generation/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/generation/generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/generation/generator.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/indexing/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/indexing/embedder.py" beforeDir="false" afterPath="$PROJECT_DIR$/indexing/embedder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/indexing/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/indexing/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/indexing/splitter.py" beforeDir="false" afterPath="$PROJECT_DIR$/indexing/splitter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/indexing/store.py" beforeDir="false" afterPath="$PROJECT_DIR$/indexing/store.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/retrieval/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/indexed.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/indexed.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/retrieval/reranker.py" beforeDir="false" afterPath="$PROJECT_DIR$/retrieval/reranker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/retrieval/retriever.py" beforeDir="false" afterPath="$PROJECT_DIR$/retrieval/retriever.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/hash_utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/hash_utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/chat_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/chat_page.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

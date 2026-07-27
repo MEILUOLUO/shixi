@@ -7,7 +7,7 @@ UPLOAD_DIR = "data/uploaded"
 # ─── Models ───
 EMBEDDING_MODEL = "bge-m3:latest"
 OLLAMA_BASE_URL = "http://localhost:11434"
-LLM_MODEL = "deepseek-chat"
+LLM_MODEL = "deepseek-v4-pro"
 LLM_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 
 
@@ -22,12 +22,12 @@ def check_api_key():
 LLM_BASE_URL = "https://api.deepseek.com"
 
 # ─── Text Split ───
-CHUNK_SIZE = 500
+CHUNK_SIZE = 400
 CHUNK_OVERLAP = 50
 
 # ─── Retrieval ───
-SEMANTIC_TOP_K = 10
-HYBRID_TOP_K = 15
+SEMANTIC_TOP_K = 6
+HYBRID_TOP_K = 4
 RERANK_TOP_K = 5
 SEMANTIC_WEIGHT = 0.7
 KEYWORD_WEIGHT = 0.3

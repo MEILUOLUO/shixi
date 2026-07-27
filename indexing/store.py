@@ -39,6 +39,26 @@ def add_to_store(docs: list) -> int:
     return store._collection.count()
 
 
+def get_all_chunks() -> list[dict]:
+    """返回所有已索引的文本块（content, source, page）。"""
+    import chromadb
+    client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)
+    try:
+        col = client.get_collection(COLLECTION_NAME)
+        data = col.get()
+        chunks = []
+        for i, text in enumerate(data.get("documents", [])):
+            meta = (data.get("metadatas") or [None])[i] or {}
+            chunks.append({
+                "content": text,
+                "source": meta.get("source", "未知"),
+                "page": meta.get("page", ""),
+            })
+        return chunks
+    except Exception:
+        return []
+
+
 def get_store_size() -> int:
     """返回集合中的文本块总数。"""
     import chromadb

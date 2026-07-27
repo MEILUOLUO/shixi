@@ -50,6 +50,17 @@ def render_chat_page():
             with st.spinner("重排序中..."):
                 top_docs = rerank(prompt, candidates)
 
+            # 展示检索到的片段
+            with st.expander("🔍 检索到的片段", expanded=False):
+                for i, doc in enumerate(top_docs, 1):
+                    src = doc.metadata.get("source", "未知")
+                    page = doc.metadata.get("page", "")
+                    label = f"{src} 第{page}页" if page else src
+                    st.caption(f"📄 片段 {i} — {label}")
+                    st.text(doc.page_content)
+                    if i < len(top_docs):
+                        st.divider()
+
             stream = generate_answer_stream(prompt, top_docs, st.session_state.messages[:-1])
             answer = st.write_stream(stream)
             st.session_state.messages.append({"role": "assistant", "content": answer})
