@@ -4,10 +4,7 @@
     <list default="true" id="54164dd4-df7c-433f-be4f-1c4ee1462c31" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/.gitkeep" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/data/indexed.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/indexed.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/retrieval/reranker.py" beforeDir="false" afterPath="$PROJECT_DIR$/retrieval/reranker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/chat_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui/chat_page.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
